@@ -12,68 +12,56 @@ body {
 
 button {
   font-family: figtree, sans-serif;
-  font-size: 16px;
+  font-size: 14px;
   cursor: pointer;
-  height: fit-content;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  border: none;
   background: none;
 }
 
 .background {
   position: relative;
-
   width: 100%;
   height: 100%;
-
-  padding: 30px 25%;
-  gap: 10px;
+  padding: 30px 15%;
+  gap: 16px;
 
   display: flex;
   flex-direction: column;
-
   overflow: hidden;
 }
 
-/* Both background images occupy the same space */
+/* Two stacked, crossfading background layers: work while an activity is
+   active, rest while idle. See .resting toggled by main.js/mini.js. */
 .background::before,
 .background::after {
   content: "";
   position: absolute;
   inset: 0;
-
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
-
-  transition: opacity 0.5s ease-in-out;
-
+  transition: opacity 0.6s ease-in-out;
   z-index: 0;
 }
 
-/* Work image */
 .background::before {
-  background-image: url("images/workBg.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("images/workBg.png");
   opacity: 1;
 }
 
-/* Rest image */
 .background::after {
-  background-image: url("images/restBg.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("images/restBg.png");
   opacity: 0;
 }
 
-/* When rest is active */
-.background.rest::before {
+.background.resting::before {
   opacity: 0;
 }
 
-.background.rest::after {
+.background.resting::after {
   opacity: 1;
 }
 
-/* Keep your actual content above the images */
 .background > * {
   position: relative;
   z-index: 1;
@@ -85,316 +73,300 @@ p {
 }
 
 .notBold {
-  font-weight: 100;
+  font-weight: 300;
+  color: white;
+  text-transform: capitalize;
 }
 
 .bold {
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.DailySessionHeader,
-.TimeTypeSelector,
-.CurrentInterval,
-.DailyActivityRecord {
-  width: 100%;
-  height: auto;
-  border: 1px solid rgba(255, 255, 255, 0); 
-}
-
-.IntervalHistory {
-  width: 100%;
-  flex: 1;
-}
-
-.DailySessionHeader {
+.header {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  color: white;
-}
-
-.timer-divider {
-  width: 1px;
-  height: 50%;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.timers {
-  padding: 0px;
-  margin: 0px;
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  align-items: center;
-}
-
-.timerContainer {
-  padding: 10px 20px;
-  border-radius:7px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-}
-
-.timerContainer img {
-  height: 15px;
-  width: 15px;
-}
-
-.TimeTypeSelector {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  padding: 0px;
-  gap: 10px;
-}
-
-.TimeTypeContainer {
-  display: flex;
-  flex-direction: row;
-  padding: 0px;
-  border-radius: 999px;
-  gap: 10px;
-}
-
-.mode {
-  padding: 12px 25px;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.138);
-  color: white;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    box-shadow 0.3s ease,
-    opacity 0.3s ease,
-    padding 0.3s ease;
-  display: flex;
-  align-items: center;
-  opacity: 0.2;
-}
-
-.mode img {
-  height: 20px;
-  width: 20px;
-}
-
-.mode.work {
-  border-radius: 999px;
-}
-
-.mode.rest {
-  border-radius: 999px;
-}
-
-.mode.active.work {
-  background-color: rgba(72, 22, 22, 0.738);
-  opacity: 1;
-  border: 1px solid rgba(216, 137, 0, 0.332);
-  padding: 12px 35px;
-}
-
-.mode.active.rest {
-  background-color: rgba(11, 120, 80, 0.799);
-  opacity: 1;
-  border: 1px solid rgba(28, 246, 112, 0.562);
-  padding: 12px 35px;
-}
-
-.CurrentInterval {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  padding: 30px 10px;
-  overflow: visible;
-}
-
-.time {
-  font-size: 80px;
-  color: white;
-  font-weight: 700;
-  margin: 0;
-  line-height: 1.1;
-}
-
-.lap-button {
-  background-color: #8b9df620;
-  border: none;
-  font-family: figtree, sans-serif;
-  font-size: 16px;
-  cursor: pointer;
-  height: fit-content;
-  padding: 10px 30px;
-  position: relative;
-  z-index: 1;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-  transition: background-color 0.2s ease;
-}
-
-.lap-button:hover {
-  background-color: #8b9df658;
-}
-
-.split-button {
-  border: none;
-  cursor: pointer;
-  height: fit-content;
-  padding: 10px 20px;
-  position: relative;
-  z-index: 1;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-  transition: background-color 0.2s ease;
-}
-
-.split-button:hover {
-  background-color: #fefeff58;
-}
-
-.playPause-button {
-  border: none;
-  font-family: figtree, sans-serif;
-  font-size: 16px;
-  cursor: pointer;
-  height: fit-content;
-  width: fit-content;
-  padding: 10px 20px;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-  background-repeat: no-repeat;
-  background-position: center center;
-  transition: background-color 0.2s ease;
-}
-
-
-.playPause-button:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-.lap-button.image {
-  position: relative;
-  z-index: 10;
-}
-
-.IntervalHistory {
-  background: linear-gradient(
-  135deg,
-  rgba(255, 220, 0, 0.12),
-  rgba(255, 50, 50, 0.12),
-  rgba(50, 200, 80, 0.12)
-  );
-
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-
-  box-shadow:
-  0 10px 30px rgba(255, 255, 255, 0.088),
-  0 3px 10px rgba(0, 0, 0, 0.06);
-  
-  border-radius: 18px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  overflow-y: auto;
-}
-
-.interval {
-  display: flex;
-  flex-wrap: nowrap;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding: 10px;
-  border-radius: 12px;
-  width: 100%;
-  height: fit-content;
+  color: white;
 }
 
-.interval > * {
-  min-width: 0;                    /* lets children shrink below their content size */
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.interval-rest {
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-}
-
-.interval-work {
-  background: rgba(255, 255, 255, 0.091);
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.interval-divider {
-    width: 1px;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.2);
-}
-
-.DailyActivityRecord {
-  background: rgba(255, 255, 255, 0.091);
-  border-radius: 18px;
-  height: fit-content;
-  padding: 10px;
-}
-
-.ActivityRecord {
+.total-time {
   display: flex;
   flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.total-time svg {
+  height: 16px;
+  width: 16px;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 30px;
-  padding: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   color: white;
-  background: rgba(255, 255, 255, 0.091);
-  height: fit-content;
-  width: 100%;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease;
 }
 
-.TotalIntervalDuration {
-  background: rgba(5, 174, 5, 0);
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
-.interval-note {
-  font-size: 14px;
-  color: rgb(255, 255, 255);
-  background: rgba(255, 255, 255, 0.051);
+.icon-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pendingBanner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
   border-radius: 12px;
-  padding: 5px 10px;
+  background: rgba(255, 193, 7, 0.18);
+  border: 1px solid rgba(255, 193, 7, 0.4);
+  color: white;
+}
+
+.pendingBanner.hidden {
+  display: none;
+}
+
+.pendingActions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pendingActions button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  transition: background-color 0.2s ease;
+}
+
+.pendingActions button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.activity-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  overflow-y: auto;
+  align-content: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 4px solid var(--accent);
+
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.card.active {
+  background: color-mix(in srgb, var(--accent) 25%, rgba(255, 255, 255, 0.08));
+  box-shadow: 0 0 0 1px var(--accent), 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent);
+}
+
+.card-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.1;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.card-name {
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-time-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.card-time {
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-goal {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+
+.download-button {
+  align-self: center;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
   border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background-color 0.2s ease;
 }
 
-.interval-note::placeholder {
-    color: rgba(255, 255, 255, 0.368);              /* placeholder only */
+.download-button:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
-.empty-message {
-  text-align: center;
-  color: rgba(255, 255, 255, 0.368);
-  font-size: 16px;
-  padding: 20px;
-  text-decoration: italic;
+.mini-page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-page::before,
+.mini-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  transition: opacity 0.6s ease-in-out;
+  z-index: 0;
+}
+
+.mini-page::before {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("images/workBg.png");
+  opacity: 1;
+}
+
+.mini-page::after {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("images/restBg.png");
+  opacity: 0;
+}
+
+.mini-page.resting::before {
+  opacity: 0;
+}
+
+.mini-page.resting::after {
+  opacity: 1;
+}
+
+.mini {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 24px;
+}
+
+.mini-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent, #666) 22%, transparent);
+  color: var(--accent, white);
+}
+
+.mini-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.1;
+}
+
+.mini-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mini-name {
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-time-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.mini-time {
+  color: white;
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-goal {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 15px;
 }

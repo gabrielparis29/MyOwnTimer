@@ -13,66 +13,37 @@
 <body>
     <div class="background">
 
-        <div class="DailySessionHeader">
+        <div id="pendingBanner" class="pendingBanner hidden">
+            <p>Registro sin descargar del <span id="pendingDate"></span> · <span id="pendingTotal"></span></p>
+            <div class="pendingActions">
+                <button id="pendingDownloadBtn">Descargar</button>
+                <button id="pendingDismissBtn">Descartar</button>
+            </div>
+        </div>
+
+        <div class="header">
             <p class="notBold" id="todaysDate"></p>
-            <div class="timers">
-                <div class="timerContainer">
-                    <img src="icons/clock.svg" alt="">
+            <div class="header-right">
+                <div class="total-time">
+                    <i data-lucide="clock"></i>
                     <p id="total-time" class="bold">0:00</p>
                 </div>
-
-                <div class="timer-divider"></div>
-
-                <div class="timerContainer">
-                    <img src="icons/gym.svg" alt="">
-                    <p id="total-work-duration" class="TotalIntervalDuration">0:00</p>
-                </div>
-
-                <div class="timer-divider"></div>
-
-                
-                <div class="timerContainer">
-                    <img src="icons/moon.svg" alt="">
-                    <p id="total-rest-duration" class="TotalIntervalDuration">0:00</p>
-                </div>
+                <button id="miniButton" class="icon-button" title="Vista mini">
+                    <i data-lucide="minimize-2"></i>
+                </button>
             </div>
         </div>
 
-        <div class="TimeTypeSelector">
+        <div class="activity-grid" id="activityGrid"></div>
 
-            <div class="TimeTypeContainer">
-                <div class="mode work active">
-                    <img src="icons/gym.svg" alt="Trabajo">
-                </div>
-
-                <div class="mode rest">
-                    <img src="icons/moon.svg" alt="Descanso">
-                </div>
-            </div>
-
-        </div>
-
-        <div class="CurrentInterval">
-
-            <p class="bold time">0:00</p>
-
-            <button id="playPause-button" class="playPause-button">
-                <img id="play-icon" src="icons/play.png" alt="Play">
-            </button>
-
-            <button id="lap-button" class="lap-button">
-                <img src="icons/refresh.png" alt="">
-            </button>
-
-            <button id="split-button" class="split-button">
-                <img src="icons/split.png" alt="Split">
-            </button>
-        </div>
-
-        <div class="IntervalHistory">
-
-        </div>
+        <button id="downloadBtn" class="download-button">Descargar registro de hoy (.md)</button>
     </div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="sync.js"></script>
+    <script src="shared.js"></script>
     <script src="main.js"></script>
 </body>
 
