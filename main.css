@@ -174,6 +174,12 @@ p {
   align-content: start;
 }
 
+@media (max-width: 600px) {
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .card {
   display: flex;
   flex-direction: row;
